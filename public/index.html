@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitBill Stellar — group bills, settled on Stellar</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#eef1ff}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:2rem;margin:0 0 8px} .sub{color:#aab3d6;margin:0 0 28px}
+  .card{background:#151c38;border:1px solid #26305c;border-radius:16px;padding:20px;margin:16px 0}
+  .bar{height:12px;background:#26305c;border-radius:99px;overflow:hidden}
+  .fill{height:100%;background:#4ade80}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  td,th{padding:8px 4px;text-align:left;border-top:1px solid #26305c}
+  .ok{color:#4ade80}.owe{color:#fbbf24} a{color:#93c5fd}
+  code{font-size:.8em;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <h1>SplitBill Stellar</h1>
+  <p class="sub">One bill, many hands. Family and clinic bills split into equal shares,
+  each share paid in Stellar testnet XLM with a transaction hash anyone can verify.</p>
+  <div id="pools">Loading pools…</div>
+</main>
+<script>
+const explorer = h => `https://stellar.expert/explorer/testnet/tx/${h}`;
+async function load(){
+  const pools = await (await fetch('/api/pools')).json();
+  const el = document.getElementById('pools');
+  if(!pools.length){ el.innerHTML = '<div class="card">No pools yet. Run <code>npm run demo</code> or POST /api/pools.</div>'; return; }
+  el.innerHTML = pools.map(p => `
+    <section class="card">
+      <h2>${p.title}</h2>
+      <p><strong>${p.collectedXlm} / ${p.totalXlm} XLM</strong> collected (${p.percentCollected}%)
+      ${p.complete ? '<span class="ok">— pool complete ✓</span>' : `— ${p.remainingXlm} XLM remaining`}</p>
+      <div class="bar"><div class="fill" style="width:${p.percentCollected}%"></div></div>
+      <table><tr><th>Member</th><th>Share</th><th>Paid</th><th>Status</th><th>Proof</th></tr>
+      ${p.members.map(m => `<tr>
+        <td>${m.name}</td><td>${m.shareXlm} XLM</td><td>${m.paidXlm} XLM</td>
+        <td class="${m.settled?'ok':'owe'}">${m.settled?'Settled ✓':'Owing '+m.owingXlm+' XLM'}</td>
+        <td>${m.payments.map(x=>`<a href="${explorer(x.txHash)}" target="_blank" rel="noopener"><code>${x.txHash.slice(0,10)}…</code></a>`).join(' ')||'—'}</td>
+      </tr>`).join('')}
+      </table>
+    </section>`).join('');
+}
+load();
+</script>
+</body>
+</html>
