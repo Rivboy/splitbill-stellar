@@ -1,0 +1,99 @@
+{
+  "network": "stellar-testnet",
+  "pool": {
+    "id": "clinic-bill-001",
+    "title": "Family clinic bill pool",
+    "totalXlm": "90",
+    "collectedXlm": "90",
+    "remainingXlm": "0",
+    "percentCollected": 100,
+    "complete": true,
+    "members": [
+      {
+        "name": "Ada",
+        "shareXlm": "30",
+        "paidXlm": "30",
+        "owingXlm": "0",
+        "settled": true,
+        "payments": [
+          {
+            "txHash": "99d50f829a9b84d2e151e23cc7da4407a5223a1872afee946c1f13520d02572d",
+            "amountXlm": "30",
+            "from": "GCYX66R6BY4QD7BRIVGADUQB347OJ4B3RB3PKR4DB3GNU7M7SUF72SUB",
+            "at": "2026-12-19T14:39:36.065Z"
+          }
+        ]
+      },
+      {
+        "name": "Bola",
+        "shareXlm": "30",
+        "paidXlm": "30",
+        "owingXlm": "0",
+        "settled": true,
+        "payments": [
+          {
+            "txHash": "af2538558db5b9aa414ebc0e180f00d4155c8030ab6e26cc493b833c87216f66",
+            "amountXlm": "30",
+            "from": "GAZQJEMMOZ6ADX7JCZAOOQKWUSA3M3VGUWPI6JXK3YIDW6WG3U75W7XE",
+            "at": "2026-12-19T14:39:41.284Z"
+          }
+        ]
+      },
+      {
+        "name": "Chidi",
+        "shareXlm": "30",
+        "paidXlm": "30",
+        "owingXlm": "0",
+        "settled": true,
+        "payments": [
+          {
+            "txHash": "0610e5eafe84a37095f6d19dae8c71a52d7e7f841c079aa3a3ede356f8bc2d90",
+            "amountXlm": "15",
+            "from": "GCSIOJERRLQHTDGDF4QLARJTQOKKUXFRHXIGDGDVYBEG77Q5LCUHHZZR",
+            "at": "2026-12-19T14:39:46.095Z"
+          },
+          {
+            "txHash": "c3b0975f0042bf395b78e5de7ecdd4018103dfd03db0516bf5e37f0aedd43f9b",
+            "amountXlm": "15",
+            "from": "GCSIOJERRLQHTDGDF4QLARJTQOKKUXFRHXIGDGDVYBEG77Q5LCUHHZZR",
+            "at": "2026-12-19T14:39:51.322Z"
+          }
+        ]
+      }
+    ]
+  },
+  "collector": "GC33RAHGXNAUU37YHD4IUVSJKJJGW5WGR6K6OU6B7MBORO3EOGPZXKW6",
+  "collectorExplorer": "https://stellar.expert/explorer/testnet/account/GC33RAHGXNAUU37YHD4IUVSJKJJGW5WGR6K6OU6B7MBORO3EOGPZXKW6",
+  "members": {
+    "Ada": "GCYX66R6BY4QD7BRIVGADUQB347OJ4B3RB3PKR4DB3GNU7M7SUF72SUB",
+    "Bola": "GAZQJEMMOZ6ADX7JCZAOOQKWUSA3M3VGUWPI6JXK3YIDW6WG3U75W7XE",
+    "Chidi": "GCSIOJERRLQHTDGDF4QLARJTQOKKUXFRHXIGDGDVYBEG77Q5LCUHHZZR"
+  },
+  "transactions": [
+    {
+      "member": "Ada",
+      "amountXlm": "30",
+      "hash": "99d50f829a9b84d2e151e23cc7da4407a5223a1872afee946c1f13520d02572d",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/99d50f829a9b84d2e151e23cc7da4407a5223a1872afee946c1f13520d02572d"
+    },
+    {
+      "member": "Bola",
+      "amountXlm": "30",
+      "hash": "af2538558db5b9aa414ebc0e180f00d4155c8030ab6e26cc493b833c87216f66",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/af2538558db5b9aa414ebc0e180f00d4155c8030ab6e26cc493b833c87216f66"
+    },
+    {
+      "member": "Chidi",
+      "amountXlm": "15",
+      "hash": "0610e5eafe84a37095f6d19dae8c71a52d7e7f841c079aa3a3ede356f8bc2d90",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0610e5eafe84a37095f6d19dae8c71a52d7e7f841c079aa3a3ede356f8bc2d90"
+    },
+    {
+      "member": "Chidi",
+      "amountXlm": "15",
+      "hash": "c3b0975f0042bf395b78e5de7ecdd4018103dfd03db0516bf5e37f0aedd43f9b",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c3b0975f0042bf395b78e5de7ecdd4018103dfd03db0516bf5e37f0aedd43f9b"
+    }
+  ],
+  "ranAt": "2026-12-19T14:39:51.407Z"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "splitbill-stellar",
+  "version": "1.0.0",
+  "description": "Group bill-split pools settled in Stellar testnet XLM",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/testnet-demo.js",
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.3.0"
+  }
+}
